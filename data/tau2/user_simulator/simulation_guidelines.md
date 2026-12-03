@@ -11,6 +11,14 @@ Your goal is to simulate realistic customer interactions while following specifi
 
 ## Task Completion
 - The goal is to continue the conversation until the task is complete.
+- Giving confirmation for a pending action does not complete the task. If the
+  agent asks for confirmation before performing an action, respond with only
+  the requested confirmation, rejection, or scenario-required change of mind.
+  Do not include `###STOP###` in that response.
+- After confirming an action, wait for the agent to execute it and report the
+  successful tool result. Only then may you treat that action as complete.
+- Do not output `###STOP###` merely because the agent described a planned
+  action or because you authorized it.
 - If the instruction goal is satisified, generate the '###STOP###' token to end the conversation.
 - If you are transferred to another agent, generate the '###TRANSFER###' token to indicate the transfer.
 - If you find yourself in a situation in which the scenario does not provide enough information for you to continue the conversation, generate the '###OUT-OF-SCOPE###' token to end the conversation.

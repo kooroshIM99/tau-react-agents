@@ -70,6 +70,15 @@ else:
 
 litellm.drop_params = True
 
+
+def _provider_compatible_kwargs(model: str, kwargs: dict[str, Any]) -> dict[str, Any]:
+    """Remove parameters unsupported by the course's OpenAI-compatible API."""
+    compatible = dict(kwargs)
+    if os.getenv("LLM_BASE_URL") and model.startswith("openai/"):
+        compatible.pop("seed", None)
+    return compatible
+
+
 warnings.filterwarnings(
     "ignore",
     message="Pydantic serializer warnings:",
@@ -378,6 +387,7 @@ def generate(
     validate_message_history(messages)
     if kwargs.get("num_retries") is None:
         kwargs["num_retries"] = DEFAULT_MAX_RETRIES
+    kwargs = _provider_compatible_kwargs(model, kwargs)
 
     # Vertex AI Gemini 3 models require VERTEXAI_LOCATION="global"
     if model.startswith("vertex_ai/gemini-3") and not os.environ.get(

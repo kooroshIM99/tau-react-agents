@@ -19,7 +19,12 @@ from tau2.agent.base_agent import (
     HalfDuplexVoiceAgent,
     ValidAgentInputMessage,
 )
+from tau2.agent.langgraph_react_agent import (
+    LangGraphReActAgent,
+    LangGraphReActAgentState,
+)
 from tau2.agent.llm_agent import LLMAgent, LLMAgentState, LLMGTAgent, LLMSoloAgent
+from tau2.agent.react_agent import ReActAgent, ReActAgentState
 
 # =============================================================================
 # DEPRECATION ALIASES
@@ -88,6 +93,10 @@ __all__ = [
     "LLMAgentState",
     "LLMGTAgent",
     "LLMSoloAgent",
+    "LangGraphReActAgent",
+    "LangGraphReActAgentState",
+    "ReActAgent",
+    "ReActAgentState",
     # Deprecated aliases (kept for backward compatibility)
     "BaseConversationParticipant",
     "BaseStreamingParticipant",

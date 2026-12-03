@@ -14,6 +14,14 @@ res = load_dotenv()
 if not res:
     logger.warning("No .env file found")
 
+# Local OpenAI-compatible providers in the course project use these generic
+# names. Mirror them to the variables LiteLLM expects without replacing an
+# explicitly configured standard value.
+if os.getenv("LLM_API_KEY"):
+    os.environ.setdefault("OPENAI_API_KEY", os.environ["LLM_API_KEY"])
+if os.getenv("LLM_BASE_URL"):
+    os.environ.setdefault("OPENAI_API_BASE", os.environ["LLM_BASE_URL"])
+
 # Try to get data directory from environment variable first
 DATA_DIR_ENV = os.getenv("TAU2_DATA_DIR")
 

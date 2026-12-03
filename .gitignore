@@ -224,3 +224,37 @@ data/simulations/.credentials/
 
 # Cursor IDE
 .cursor/
+
+# Local credentials and provider state
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+# Dependencies and build caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.next/
+.turbo/
+.cache/
+.wrangler/
+.vinext/
+.langgraph_api/
+dist/
+*.tsbuildinfo
+.DS_Store
+# Generated user sessions and runtime files
+*.log
+.mini-codex/
+work/
+traces/

@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from tau2.agent.discrete_time_audio_native_agent import (
     create_discrete_time_audio_native_agent,
 )
+from tau2.agent.langgraph_react_agent import create_langgraph_react_agent
 from tau2.agent.llm_agent import (
     LLMGTAgent,
     LLMSoloAgent,
@@ -14,6 +15,7 @@ from tau2.agent.llm_agent import (
     create_llm_gt_agent,
     create_llm_solo_agent,
 )
+from tau2.agent.react_agent import create_react_agent
 from tau2.data_model.tasks import Task
 from tau2.domains.airline.environment import (
     get_environment as airline_domain_get_environment,
@@ -295,6 +297,11 @@ try:
 
     # Agent factories
     registry.register_agent_factory(create_llm_agent, "llm_agent")
+    registry.register_agent_factory(create_react_agent, "react_agent")
+    registry.register_agent_factory(
+        create_langgraph_react_agent,
+        "langgraph_react_agent",
+    )
     registry.register_agent_factory(
         create_llm_gt_agent,
         "llm_agent_gt",
